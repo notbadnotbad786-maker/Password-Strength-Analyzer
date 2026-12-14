@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Strength Analyzer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="scanlines"></div>
+
+  <main class="wrap">
+    <header class="head">
+      <span class="eyebrow">// PROGRAMMING FUNDAMENTALS PROJECT</span>
+      <h1>Password Strength Analyzer</h1>
+      <p class="sub">Type a password below. It's analyzed locally, checked against common leaked passwords, and scored on length, variety, and entropy.</p>
+    </header>
+
+    <section class="panel">
+      <div class="field">
+        <input type="text" id="pwInput" class="pw-input" placeholder="start typing a password..." autocomplete="off" spellcheck="false">
+        <button id="toggleBtn" class="toggle-btn" type="button" aria-label="Toggle visibility">show</button>
+      </div>
+
+      <div class="meter-row">
+        <div class="meter-track">
+          <div id="meterFill" class="meter-fill"></div>
+        </div>
+        <span id="strengthLabel" class="strength-label">—</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-label">score</span>
+          <span id="scoreVal" class="stat-val">0<span class="unit">/100</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">entropy</span>
+          <span id="entropyVal" class="stat-val">0<span class="unit">bits</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">crack time*</span>
+          <span id="crackVal" class="stat-val">—</span>
+        </div>
+      </div>
+
+      <div class="entropy-bits" id="entropyBits" aria-hidden="true"></div>
+
+      <div class="variety-row" id="varietyRow">
+        <span class="chip" data-key="has_lower">a-z</span>
+        <span class="chip" data-key="has_upper">A-Z</span>
+        <span class="chip" data-key="has_digit">0-9</span>
+        <span class="chip" data-key="has_special">!@#</span>
+      </div>
+
+      <ul id="feedbackList" class="feedback">
+        <li class="fb-idle">Feedback will appear here as you type.</li>
+      </ul>
+
+      <p class="footnote">*estimated at 1 billion guesses/second, offline brute-force — for illustration only.</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
